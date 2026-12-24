@@ -1,59 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>RouLetter Mini Retro</title>
-  <link rel="stylesheet" href="mini-retro.css">
+  <meta http-equiv="refresh" content="0; url=./">
+  <title>RouLetter Retro</title>
 </head>
 <body>
-  <main class="game">
-    <header class="title">
-      <h1>ROU<span>LETTER</span></h1>
-      <p>MINI</p>
-    </header>
-
-    <div class="display" aria-live="polite">
-      <div class="score">Score <span id="score-value">0</span></div>
-      <div class="bank">Bank <span>$<span id="bank-value">25</span></span></div>
-    </div>
-    <div class="grid" role="group" aria-label="Game board"></div>
-
-    <section aria-labelledby="shop-title" class="shop-panel">
-      <div class="shop-heading">
-        <h2 id="shop-title">Tile shop</h2>
-        <span>$1 per tile</span>
-      </div>
-      <div class="shop"></div>
-      <div class="shop-buttons">
-        <button type="button" class="shop-button refresh-button">Refresh</button>
-        <button type="button" class="shop-button shuffle-button">Shuffle</button>
-        <button type="button" class="shop-button undo-button">Undo</button>
-      </div>
-    </section>
-
-    <section class="instructions" aria-labelledby="instructions-title">
-      <h2 id="instructions-title">How to play</h2>
-      <p>Drag letters from the shop onto the board to make words across or down. Refresh costs $3, or is free when the shop is empty.</p>
-      <p>Stack matching letters for <span class="multiplier level-1">2x</span> or <span class="multiplier level-2">3x</span> points. The tiles change daily.</p>
-      <div class="game-links">
-        <a class="save-link" href="#score-value">Copy results</a>
-        <a href="index.html">Play the full game</a>
-      </div>
-    </section>
-  </main>
-
-  <script src="assets/DragDropTouch.js"></script>
-  <script src="assets/seedrandom.min.js"></script>
-  <script src="assets/enable-7.js"></script>
-  <script>
-    const gridSize = 5;
-    const shopSize = 5;
-    let bankBalance = 25;
-    const date = new Date();
-    const seed = date.getUTCMonth() + "/" + date.getUTCDate() + "/" + date.getUTCFullYear() + " mini";
-    const gameLinkString = " Mini!\n\nplayrouletter.com/mini-retro.html";
-  </script>
-  <script src="game.js"></script>
+  <a href="./">Play RouLetter Retro</a>
 </body>
 </html>
