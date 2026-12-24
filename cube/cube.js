@@ -146,6 +146,8 @@ function tick() {
   if (ms > 0) return;
   clearInterval(timer);
   deadline = 0;
+  window.visualViewport?.removeEventListener("resize", fitRound);
+  window.visualViewport?.removeEventListener("scroll", fitRound);
   document.body.classList.remove("playing");
   restLine(-1);
   input.blur();
@@ -159,6 +161,14 @@ function tick() {
   $("#again").focus({preventScroll:true});
 }
 
+// Phone keyboards can pan the visible viewport without resizing the page.
+function fitRound() {
+  const view = window.visualViewport;
+  const style = document.querySelector("main").style;
+  style.setProperty("--view-height", (view?.height ?? innerHeight) + "px");
+  style.setProperty("--view-top", (view?.offsetTop ?? 0) + "px");
+}
+
 function start() {
   if (deadline || moving) return;
   resetBoard();
@@ -168,10 +178,13 @@ function start() {
   $("#history").replaceChildren();
   $("#score").textContent = "0";
   $("#intro").hidden = $("#results").hidden = true;
+  fitRound();
+  window.visualViewport?.addEventListener("resize", fitRound);
+  window.visualViewport?.addEventListener("scroll", fitRound);
   document.body.classList.add("playing");
   form.hidden = false;
   highlight(-1);
-  input.focus();
+  input.focus({preventScroll:true});
   message("Use a row → or column ↓");
   deadline = performance.now() + 60000;
   tick();
@@ -187,7 +200,7 @@ form.addEventListener("submit", event => {
   event.preventDefault();
   if (!deadline) return;
   if (performance.now() >= deadline) return tick();
-  input.focus();
+  input.focus({preventScroll:true});
   if (moving) return message("Wait for the new letters, then submit again.");
   const word = input.value.trim().toLowerCase();
   const index = match(word);
@@ -214,14 +227,6 @@ $("#share").onclick = async () => {
   const text = `I found ${$("#summary").textContent} in ROULETTER CUBE!`;
   const url = "https://playrouletter.com/cube.html";
   status.textContent = "";
-  if (navigator.share) {
-    try {
-      await navigator.share({ text, url });
-      return;
-    } catch (error) {
-      if (error.name === "AbortError") return;
-    }
-  }
   const result = text + "\n" + url;
   try {
     await navigator.clipboard.writeText(result);
@@ -234,6 +239,6 @@ $("#share").onclick = async () => {
 $("#start").onclick = $("#again").onclick = start;
 $("#help").onclick = () => $("dialog").showModal();
 $("#close").onclick = () => $("dialog").close();
-$("dialog").onclose = () => { if (deadline) input.focus(); };
+$("dialog").onclose = () => { if (deadline) input.focus({preventScroll:true}); };
 resetBoard();
 highlight(0);

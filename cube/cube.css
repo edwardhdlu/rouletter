@@ -60,9 +60,20 @@ dialog::backdrop{background:#090816cf}
   main{padding-top:12px}
   .stats{margin:12px 0 8px}
   #board{margin:14px auto;width:min(88vw,41svh)}
+  .playing main{
+    position:fixed;top:var(--view-top,0px);inset-inline:0;
+    height:var(--view-height,100dvh);padding:8px 0;
+    display:flex;flex-direction:column;overflow:auto;overscroll-behavior:contain;
+  }
+  .playing main > *{flex:none}
   .playing header{display:none}
   .playing .stats{margin-top:0}
-  .playing #board{width:min(76vw,34svh)}
+  .playing #board{
+    margin:10px auto;
+    width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 188px)));
+  }
+  .playing #message{margin:6px 0}
+  .playing #history{flex:1;min-height:0;overflow:auto;margin:0;align-content:start}
 }
 .actions{display:grid;grid-template-columns:1.2fr 1fr;gap:10px}
 #share{background:var(--lavender);box-shadow:inset 0 -4px #8677ce;color:var(--night)}
