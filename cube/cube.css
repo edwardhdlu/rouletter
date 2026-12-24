@@ -101,8 +101,8 @@ dialog::backdrop{background:#090816cf}
 .chevron{color:var(--mint);font:700 21px/1 Chakra,sans-serif;transition:color 150ms}
 .chevron.disabled{color:#ff766e}
 @media(max-width:600px){
-  .board-wrap{--board-width:min(88vw,41svh);margin:14px auto}
-  .playing .board-wrap{--board-width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 188px)));margin:10px auto}
+  .board-wrap{--board-width:min(94vw,48svh);margin:4px auto}
+  .playing .board-wrap{--board-width:min(86vw,42svh,max(110px,calc(var(--view-height,100dvh) - 188px)));margin:4px auto}
 }
 @media(prefers-reduced-motion:no-preference){
   .row-chevrons .chevron{animation:row-nudge 1.3s ease-in-out infinite alternate}
