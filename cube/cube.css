@@ -87,7 +87,7 @@ dialog::backdrop{background:#090816cf}
   --board-width:min(100%,46svh);
   width:var(--board-width);
   position:relative;
-  margin:20px auto;
+  margin:26px auto 20px;
 }
 .board-wrap #board{width:100%;margin:0}
 .row-chevrons{
@@ -98,11 +98,21 @@ dialog::backdrop{background:#090816cf}
   position:absolute;left:0;right:0;bottom:calc(100% + 3px);
   display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;
 }
-.chevron{color:var(--mint);font:700 21px/1 Chakra,sans-serif;transition:color 150ms}
-.chevron.disabled{color:#ff766e}
+.chevron-set{display:flex;align-items:center;justify-content:center;color:var(--mint)}
+.chevron-set.column{flex-direction:column}
+.chevron{font:700 15px/1 Chakra,sans-serif;opacity:.28;transition:color 150ms}
+.chevron-set.disabled{color:#9290a4}
+.chevron-set.disabled .chevron{opacity:.8}
+@media(prefers-reduced-motion:no-preference){
+  .chevron-set:not(.disabled) .chevron{animation:chevron-light 1.2s ease-in-out infinite}
+  .chevron-set .chevron:nth-child(2){animation-delay:.2s}
+  .chevron-set .chevron:nth-child(3){animation-delay:.4s}
+  @keyframes chevron-light{0%,100%{opacity:.25}35%,60%{opacity:1}}
+  .chevron-set.disabled .chevron{animation:none;opacity:.8}
+}
 @media(max-width:600px){
-  .board-wrap{--board-width:min(88vw,41svh);margin:18px auto}
-  .playing .board-wrap{--board-width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 188px)));margin:18px auto}
+  .board-wrap{--board-width:min(88vw,41svh);margin:24px auto 18px}
+  .playing .board-wrap{--board-width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 200px)));margin:24px auto 18px}
 }
 @media(prefers-reduced-motion:no-preference){
   .row-chevrons .chevron{animation:row-nudge 1.3s ease-in-out infinite alternate}
@@ -110,7 +120,7 @@ dialog::backdrop{background:#090816cf}
   .row-chevrons .chevron:nth-child(2),.column-chevrons .chevron:nth-child(2){animation-delay:.22s}
   .row-chevrons .chevron:nth-child(3),.column-chevrons .chevron:nth-child(3){animation-delay:.44s}
   @keyframes row-nudge{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
-  @keyframes column-nudge{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+  @keyframes column-nudge{from{transform:translateY(-6px)}to{transform:translateY(2px)}}
 }
 @media(prefers-reduced-motion:no-preference){
   .chevron.disabled{animation:none}
@@ -118,3 +128,7 @@ dialog::backdrop{background:#090816cf}
 @media(max-width:600px){
   .playing #history{padding-top:12px}
 }
+.chevron-set.column{gap:0;line-height:.58}
+.chevron-set.column .chevron{line-height:.58}
+.chevron-set.column .chevron{margin-block:-2px}
+.column-chevrons{transform:translateY(-6px)}

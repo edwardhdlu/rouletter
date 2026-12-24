@@ -13,14 +13,20 @@ const cells = Array.from({length: 9}, () => {
   return board.appendChild(cell);
 });
 for (let i=0;i<3;i++) {
-  const row = document.createElement("span");
-  row.className = "chevron";
-  row.textContent = "›";
-  rowChevrons.append(row);
-  const column = document.createElement("span");
-  column.className = "chevron";
-  column.textContent = "⌄";
-  columnChevrons.append(column);
+  for (const [container, glyph, axis] of [
+    [rowChevrons, "›", "row"],
+    [columnChevrons, "⌄", "column"],
+  ]) {
+    const set = document.createElement("span");
+    set.className = "chevron-set " + axis;
+    for (let j=0;j<3;j++) {
+      const chevron = document.createElement("span");
+      chevron.className = "chevron";
+      chevron.textContent = glyph;
+      set.append(chevron);
+    }
+    container.append(set);
+  }
 }
 const used = new Set();
 const frequency = new Map();
@@ -111,11 +117,11 @@ function match(word) {
 function restLine(index) {
   resting = index;
   cells.forEach((cell,i) => cell.classList.toggle("resting", !!lines[index]?.includes(i)));
-  rowChevrons.querySelectorAll(".chevron").forEach((chevron,i) => {
-    chevron.classList.toggle("disabled", index === i);
+  rowChevrons.querySelectorAll(".chevron-set").forEach((set,i) => {
+    set.classList.toggle("disabled", index === i);
   });
-  columnChevrons.querySelectorAll(".chevron").forEach((chevron,i) => {
-    chevron.classList.toggle("disabled", index === i + 3);
+  columnChevrons.querySelectorAll(".chevron-set").forEach((set,i) => {
+    set.classList.toggle("disabled", index === i + 3);
   });
 }
 
