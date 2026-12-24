@@ -71,9 +71,17 @@ let numWords = 0;
 let soundContext;
 const soundBuffers = new Map();
 
-function resumeAudio() {
-  if (soundContext && soundContext.state !== "running") {
-    soundContext.resume().catch(() => {});
+function resumeAudio(event) {
+  if (!soundContext || soundContext.state === "closed") return;
+  if (soundContext.state !== "running") soundContext.resume().catch(() => {});
+
+  // Some mobile browsers require a source to start within a trusted gesture.
+  // A silent frame primes the output even when a drag never fires a click.
+  if (event?.isTrusted && (event.type === "touchstart" || soundContext.state !== "running")) {
+    const primer = soundContext.createBufferSource();
+    primer.buffer = soundContext.createBuffer(1, 1, soundContext.sampleRate);
+    primer.connect(soundContext.destination);
+    primer.start();
   }
 }
 
@@ -87,9 +95,14 @@ function preloadAudio() {
 
   // Touch drags can suppress clicks. Unlock before the drop handler runs,
   // and retry on later gestures after a mobile browser interrupts audio.
-  for (const event of ["pointerdown", "touchstart", "touchend", "keydown", "click"]) {
+  for (const event of ["pointerdown", "touchstart", "pointerup", "touchend", "keydown", "click"]) {
     document.addEventListener(event, resumeAudio, { capture: true, passive: true });
   }
+
+  const enable = document.querySelector(".enable-sound");
+  soundContext.addEventListener("statechange", () => {
+    if (soundContext.state === "running") enable.hidden = true;
+  });
 
   for (const [name, [file]] of Object.entries(audioMapping)) {
     const ready = fetch("assets/" + file)
@@ -98,6 +111,10 @@ function preloadAudio() {
         return response.arrayBuffer();
       })
       .then(bytes => soundContext.decodeAudioData(bytes))
+      .then(buffer => {
+        soundBuffers.set(name, buffer);
+        return buffer;
+      })
       .catch(() => null);
     soundBuffers.set(name, ready);
   }
@@ -107,7 +124,9 @@ async function playAudio(name) {
   const [file, volume, offset = 0] = audioMapping[name];
   if (soundBuffers.has(name)) {
     resumeAudio();
-    const buffer = await soundBuffers.get(name);
+    // Start cached effects synchronously, before the touch handler returns.
+    const entry = soundBuffers.get(name);
+    const buffer = entry instanceof Promise ? await entry : entry;
     if (buffer && soundContext.state !== "closed") {
       // Each hit needs its own source so overlapping effects can finish.
       const source = soundContext.createBufferSource();
@@ -116,6 +135,14 @@ async function playAudio(name) {
       gain.gain.value = volume;
       source.connect(gain).connect(soundContext.destination);
       source.start(0, offset);
+      if (soundContext.state !== "running") {
+        setTimeout(() => {
+          if (soundContext.state === "running") return;
+          // Don't replay stale moves together when audio is finally enabled.
+          source.stop();
+          document.querySelector(".enable-sound").hidden = false;
+        }, 250);
+      }
       return;
     }
   }

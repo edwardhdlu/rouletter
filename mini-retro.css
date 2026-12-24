@@ -404,6 +404,11 @@ h2,
   opacity: 0.35;
 }
 
+.enable-sound {
+  width: 100%;
+  margin-top: 10px;
+}
+
 .instructions {
   margin-top: 14px;
   padding: 12px 14px;

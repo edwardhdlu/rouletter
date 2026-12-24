@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ROULETTER</title>
   <link rel="icon" type="image/svg+xml" href="assets/diamond.svg">
-  <link rel="stylesheet" href="mini-retro.css?v=4">
+  <link rel="stylesheet" href="mini-retro.css?v=5">
 </head>
 <body>
   <main class="game">
@@ -33,6 +33,8 @@
         <button type="button" class="shop-button undo-button">Undo</button>
       </div>
     </section>
+
+    <button type="button" class="shop-button enable-sound" hidden>Enable sound</button>
 
     <details class="instructions">
       <summary>How to play</summary>
@@ -63,7 +65,7 @@
     const seed = date.getUTCMonth() + "/" + date.getUTCDate() + "/" + date.getUTCFullYear() + " mini";
     const gameLinkString = "!\n\nplayrouletter.com";
   </script>
-  <script src="game.js?v=5"></script>
+  <script src="game.js?v=6"></script>
   <script>
     // File, volume, and start offset in seconds to skip the quiet lead-in.
     Object.assign(audioMapping, {
@@ -79,6 +81,7 @@
     });
 
     preloadAudio();
+
 
     document.addEventListener("copy", event => event.preventDefault());
 
