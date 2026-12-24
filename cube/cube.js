@@ -272,8 +272,10 @@ form.addEventListener("submit", event => {
 
 $("#share").onclick = async () => {
   const status = $("#share-status");
-  const date = new Date().toISOString().slice(0, 10);
-  const text = `I found ${$("#summary").textContent} in ROULETTER CUBE (${date})!`;
+  const now = new Date();
+  const date = String(now.getUTCMonth() + 1).padStart(2, "0") + "/" + String(now.getUTCDate()).padStart(2, "0");
+  const words = $("#score").textContent;
+  const text = `I found ${words} words in CUBE ${date}`;
   const url = "https://playrouletter.com/cube.html";
   status.textContent = "";
   const result = text + "\n" + url;

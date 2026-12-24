@@ -115,3 +115,6 @@ dialog::backdrop{background:#090816cf}
 @media(prefers-reduced-motion:no-preference){
   .chevron.disabled{animation:none}
 }
+@media(max-width:600px){
+  .playing #history{padding-top:12px}
+}

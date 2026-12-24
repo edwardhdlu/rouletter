@@ -140,9 +140,9 @@
     }).observe(document.querySelector("#bank-value"), { childList: true });
 
     results.querySelector(".copy-score").addEventListener("click", async () => {
-      const words = results.querySelector("#word-count").textContent;
-      const date = new Date().toISOString().slice(0, 10);
-      const summary = `I scored ${scoreValue} points from ${words} on today's ROULETTER (${date})${gameLinkString}`;
+      const now = new Date();
+      const date = String(now.getUTCMonth() + 1).padStart(2, "0") + "/" + String(now.getUTCDate()).padStart(2, "0");
+      const summary = `I scored ${scoreValue} points in ROULETTER ${date}${gameLinkString}`;
       try {
         await navigator.clipboard.writeText(summary);
         copyStatus.getAnimations().forEach(animation => animation.cancel());
