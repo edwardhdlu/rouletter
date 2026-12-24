@@ -13,7 +13,7 @@
       <h1>ROU<span><span class="title-l">L</span>E<span class="title-tt">TT</span>ER</span></h1>
     </header>
 
-    <details class="instructions" open>
+    <details class="instructions">
       <summary>How to play</summary>
       <p>Drag letters from the shop onto the board to make words across or down. Spin the wheel for new letters. A spin costs $3 and is free when the shop is empty. Stack matching letters for <span class="multiplier level-1">2x</span> or <span class="multiplier level-2">3x</span> points. The tiles change daily.</p>
     </details>
@@ -63,18 +63,22 @@
     const seed = date.getUTCMonth() + "/" + date.getUTCDate() + "/" + date.getUTCFullYear() + " mini";
     const gameLinkString = "!\n\nplayrouletter.com";
   </script>
-  <script src="game.js?v=4"></script>
+  <script src="game.js?v=5"></script>
   <script>
+    // File, volume, and start offset in seconds to skip the quiet lead-in.
     Object.assign(audioMapping, {
-      drop: ["retro-drop.wav?v=4", 0.56],
-      word: ["retro-word.wav", 0.5],
-      double: ["retro-double.wav?v=2", 0.56],
-      triple: ["retro-triple.wav?v=2", 0.55],
-      free: ["retro-free.wav?v=2", 0.62],
-      refresh: ["retro-refresh.wav?v=2", 0.8],
-      shuffle: ["retro-shuffle.wav?v=2", 0.72],
-      undo: ["retro-undo.wav?v=2", 0.48],
+      drop: ["retro-drop.wav?v=4", 0.56, 0.015],
+      gameOver: ["retro-over.wav", 0.5, 0.018],
+      word: ["retro-word.wav", 0.5, 0.015],
+      double: ["retro-double.wav?v=2", 0.56, 0.018],
+      triple: ["retro-triple.wav?v=2", 0.55, 0.023],
+      free: ["retro-free.wav?v=2", 0.62, 0.017],
+      refresh: ["retro-refresh.wav?v=2", 0.8, 0.018],
+      shuffle: ["retro-shuffle.wav?v=2", 0.72, 0.020],
+      undo: ["retro-undo.wav?v=2", 0.48, 0.026],
     });
+
+    preloadAudio();
 
     document.addEventListener("copy", event => event.preventDefault());
 
@@ -106,6 +110,7 @@
 
     // Read the completed move, including shop changes made after undo updates the bank.
     new MutationObserver(() => {
+      const gameEnded = previousBalance > 0 && bankBalance === 0;
       if (bankBalance < previousBalance) showCharge(previousBalance - bankBalance);
       previousBalance = bankBalance;
       bank.classList.toggle("low", bankBalance > 0 && bankBalance <= 5);
@@ -120,11 +125,14 @@
       refresh.classList.toggle("free", free);
       refresh.textContent = free ? "Free Spin" : "Spin $3";
 
-      if (bankBalance === 0) {
+      if (gameEnded) {
         results.querySelector("#final-score").textContent = scoreValue;
         results.querySelector("#word-count").textContent = numWords === 1 ? "1 word" : numWords + " words";
         copyStatus.textContent = "";
         results.showModal();
+        // Let the last tile or spin sound finish first.
+        const cue = setTimeout(() => playAudio("gameOver"), 850);
+        results.addEventListener("close", () => clearTimeout(cue), { once: true });
       }
     }).observe(document.querySelector("#bank-value"), { childList: true });
 

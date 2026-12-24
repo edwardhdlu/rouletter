@@ -505,6 +505,18 @@ h2,
   }
 }
 
+@media (max-width: 600px) {
+  .game {
+    width: min(480px, 100% - 16px);
+  }
+}
+
+@media (max-width: 600px) and (max-height: 740px) {
+  .game { padding-top: 6px; }
+  .title { padding-block: 8px 4px; }
+  .shop-panel { margin-top: 8px; }
+}
+
 .bank {
   position: relative;
 }

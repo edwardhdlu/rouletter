@@ -68,11 +68,61 @@ let numWords = 0;
 // FUNCTIONS
 //
 
-function playAudio(audioName) {
-  let audioPath = "assets/" + audioMapping[audioName][0];
-  let audio = new Audio(audioPath);
-  audio.volume = audioMapping[audioName][1];
-  audio.play();
+let soundContext;
+const soundBuffers = new Map();
+
+function resumeAudio() {
+  if (soundContext && soundContext.state !== "running") {
+    soundContext.resume().catch(() => {});
+  }
+}
+
+function preloadAudio() {
+  if (!window.AudioContext) return;
+  try {
+    soundContext = new AudioContext({ latencyHint: "interactive" });
+  } catch {
+    return; // Use the media element fallback.
+  }
+
+  // Touch drags can suppress clicks. Unlock before the drop handler runs,
+  // and retry on later gestures after a mobile browser interrupts audio.
+  for (const event of ["pointerdown", "touchstart", "touchend", "keydown", "click"]) {
+    document.addEventListener(event, resumeAudio, { capture: true, passive: true });
+  }
+
+  for (const [name, [file]] of Object.entries(audioMapping)) {
+    const ready = fetch("assets/" + file)
+      .then(response => {
+        if (!response.ok) throw new Error(response.statusText);
+        return response.arrayBuffer();
+      })
+      .then(bytes => soundContext.decodeAudioData(bytes))
+      .catch(() => null);
+    soundBuffers.set(name, ready);
+  }
+}
+
+async function playAudio(name) {
+  const [file, volume, offset = 0] = audioMapping[name];
+  if (soundBuffers.has(name)) {
+    resumeAudio();
+    const buffer = await soundBuffers.get(name);
+    if (buffer && soundContext.state !== "closed") {
+      // Each hit needs its own source so overlapping effects can finish.
+      const source = soundContext.createBufferSource();
+      const gain = soundContext.createGain();
+      source.buffer = buffer;
+      gain.gain.value = volume;
+      source.connect(gain).connect(soundContext.destination);
+      source.start(0, offset);
+      return;
+    }
+  }
+
+  const audio = new Audio("assets/" + file);
+  audio.volume = volume;
+  audio.play().catch(error => console.warn("Sound playback failed", name, error));
 }
 
 function clearTileClasses() {
