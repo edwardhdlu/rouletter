@@ -5,11 +5,23 @@ const board = $("#board");
 const input = $("#entry");
 const form = $("form");
 const lines = [[0,1,2], [3,4,5], [6,7,8], [0,3,6], [1,4,7], [2,5,8]];
+const rowChevrons = document.querySelector(".row-chevrons");
+const columnChevrons = document.querySelector(".column-chevrons");
 const cells = Array.from({length: 9}, () => {
   const cell = document.createElement("div");
   cell.className = "tile";
   return board.appendChild(cell);
 });
+for (let i=0;i<3;i++) {
+  const row = document.createElement("span");
+  row.className = "chevron";
+  row.textContent = "›";
+  rowChevrons.append(row);
+  const column = document.createElement("span");
+  column.className = "chevron";
+  column.textContent = "⌄";
+  columnChevrons.append(column);
+}
 const used = new Set();
 const frequency = new Map();
 
@@ -99,6 +111,12 @@ function match(word) {
 function restLine(index) {
   resting = index;
   cells.forEach((cell,i) => cell.classList.toggle("resting", !!lines[index]?.includes(i)));
+  rowChevrons.querySelectorAll(".chevron").forEach((chevron,i) => {
+    chevron.classList.toggle("disabled", index === i);
+  });
+  columnChevrons.querySelectorAll(".chevron").forEach((chevron,i) => {
+    chevron.classList.toggle("disabled", index === i + 3);
+  });
 }
 
 function lineName(index) {
@@ -107,6 +125,34 @@ function lineName(index) {
 
 function highlight(index) {
   cells.forEach((cell,i) => cell.classList.toggle("match", !!lines[index]?.includes(i)));
+}
+
+function playCue(name) {
+  try {
+    const context = new AudioContext({latencyHint:"interactive"});
+    const oscillator = context.createOscillator();
+    const gain = context.createGain();
+    const now = context.currentTime;
+    const notes = name === "correct" ? [587, 784] : name === "wrong" ? [247, 196] : [330, 247, 165];
+    oscillator.type = "square";
+    oscillator.frequency.setValueAtTime(notes[0], now);
+    notes.slice(1).forEach((note,i) => oscillator.frequency.setValueAtTime(note, now + (i+1)*.075));
+    gain.gain.setValueAtTime(.0001,now);
+    gain.gain.exponentialRampToValueAtTime(.12,now+.008);
+    gain.gain.exponentialRampToValueAtTime(.0001,now+notes.length*.075);
+    oscillator.connect(gain).connect(context.destination);
+    oscillator.start(now);
+    oscillator.stop(now+notes.length*.075+.01);
+    oscillator.onended=()=>context.close();
+  } catch {}
+}
+
+function reject(text) {
+  playCue("wrong");
+  message(text, true);
+  input.value = "";
+  highlight(-1);
+  input.focus({preventScroll:true});
 }
 
 function message(text, error = false) {
@@ -149,6 +195,7 @@ function tick() {
   window.visualViewport?.removeEventListener("resize", fitRound);
   window.visualViewport?.removeEventListener("scroll", fitRound);
   document.body.classList.remove("playing");
+  playCue("gameOver");
   restLine(-1);
   input.blur();
   input.value = "";
@@ -201,16 +248,17 @@ form.addEventListener("submit", event => {
   if (!deadline) return;
   if (performance.now() >= deadline) return tick();
   input.focus({preventScroll:true});
-  if (moving) return message("Wait for the new letters, then submit again.");
+  if (moving) return reject("Wait for the new letters, then submit again.");
   const word = input.value.trim().toLowerCase();
   const index = match(word);
-  if (used.has(word)) return message("Already scored. Try another word.", true);
+  if (used.has(word)) return reject("Already scored. Try another word.");
   if (index < 0 && resting >= 0 && word.includes(readLine(lines[resting]))) {
-    return message(lineName(resting) + " is resting. Score on another line first.", true);
+    return reject(lineName(resting) + " is resting. Score on another line first.");
   }
-  if (index < 0) return message("Include all three letters in order, together.", true);
-  if (!enableSet.has(word)) return message("That word isn’t in the dictionary.", true);
+  if (index < 0) return reject("Include all three letters in order, together.");
+  if (!enableSet.has(word)) return reject("That word isn’t in the dictionary.");
 
+  playCue("correct");
   used.add(word);
   $("#score").textContent = used.size;
   const item = document.createElement("li");
@@ -224,7 +272,8 @@ form.addEventListener("submit", event => {
 
 $("#share").onclick = async () => {
   const status = $("#share-status");
-  const text = `I found ${$("#summary").textContent} in ROULETTER CUBE!`;
+  const date = new Date().toISOString().slice(0, 10);
+  const text = `I found ${$("#summary").textContent} in ROULETTER CUBE (${date})!`;
   const url = "https://playrouletter.com/cube.html";
   status.textContent = "";
   const result = text + "\n" + url;

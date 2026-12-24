@@ -48,6 +48,10 @@ form{gap:10px}
 input{min-width:0;flex:1;height:54px;border:1px solid #716b9d;border-radius:12px;background:#201e39;padding:0 14px;color:white;font:700 21px Chakra,sans-serif;text-transform:uppercase}
 input::placeholder{text-transform:none;color:#aaa6c8}
 form .primary{width:60px;font-size:28px}
+@media(max-width:600px){
+  form{width:90%;margin-inline:auto}
+  input{font-size:19px}
+}
 #message{font-size:14px;margin:10px 0;min-height:1.5em}
 #message:empty{display:none}
 #message.error{color:#ffb6a4}
@@ -79,3 +83,35 @@ dialog::backdrop{background:#090816cf}
 #share{background:var(--lavender);box-shadow:inset 0 -4px #8677ce;color:var(--night)}
 #share-status{white-space:pre-line;overflow-wrap:anywhere;user-select:all}
 #share-status:empty{display:none}
+.board-wrap{
+  --board-width:min(100%,46svh);
+  width:var(--board-width);
+  position:relative;
+  margin:20px auto;
+}
+.board-wrap #board{width:100%;margin:0}
+.row-chevrons{
+  position:absolute;right:calc(100% + 5px);top:0;bottom:0;
+  display:grid;grid-template-rows:repeat(3,1fr);align-items:center;
+}
+.column-chevrons{
+  position:absolute;left:0;right:0;bottom:calc(100% + 3px);
+  display:grid;grid-template-columns:repeat(3,1fr);justify-items:center;
+}
+.chevron{color:var(--mint);font:700 21px/1 Chakra,sans-serif;transition:color 150ms}
+.chevron.disabled{color:#ff766e}
+@media(max-width:600px){
+  .board-wrap{--board-width:min(88vw,41svh);margin:14px auto}
+  .playing .board-wrap{--board-width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 188px)));margin:10px auto}
+}
+@media(prefers-reduced-motion:no-preference){
+  .row-chevrons .chevron{animation:row-nudge 1.3s ease-in-out infinite alternate}
+  .column-chevrons .chevron{animation:column-nudge 1.3s ease-in-out infinite alternate}
+  .row-chevrons .chevron:nth-child(2),.column-chevrons .chevron:nth-child(2){animation-delay:.22s}
+  .row-chevrons .chevron:nth-child(3),.column-chevrons .chevron:nth-child(3){animation-delay:.44s}
+  @keyframes row-nudge{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
+  @keyframes column-nudge{from{transform:translateY(-2px)}to{transform:translateY(2px)}}
+}
+@media(prefers-reduced-motion:no-preference){
+  .chevron.disabled{animation:none}
+}

@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ROULETTER</title>
+  <title>Daily word game</title>
   <link rel="icon" type="image/svg+xml" href="assets/diamond.svg">
   <link rel="stylesheet" href="mini-retro.css?v=5">
 </head>
@@ -141,7 +141,8 @@
 
     results.querySelector(".copy-score").addEventListener("click", async () => {
       const words = results.querySelector("#word-count").textContent;
-      const summary = `I scored ${scoreValue} points from ${words} on today's ROULETTER${gameLinkString}`;
+      const date = new Date().toISOString().slice(0, 10);
+      const summary = `I scored ${scoreValue} points from ${words} on today's ROULETTER (${date})${gameLinkString}`;
       try {
         await navigator.clipboard.writeText(summary);
         copyStatus.getAnimations().forEach(animation => animation.cancel());

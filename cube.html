@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>CUBE · 60-second word game</title>
+  <title>Daily word game</title>
   <link rel="icon" type="image/svg+xml" href="cube/cube.svg">
-  <link rel="stylesheet" href="cube/cube.css?v=2">
+  <link rel="stylesheet" href="cube/cube.css?v=6">
   <script defer src="assets/seedrandom.min.js"></script>
   <script defer src="assets/enable-7.js"></script>
   <script defer src="cube/long-words.js"></script>
-  <script defer src="cube/cube.js?v=3"></script>
+  <script defer src="cube/cube.js?v=6"></script>
 </head>
 <body>
   <main>
@@ -22,7 +22,11 @@
       <div>Words <strong id="score">0</strong></div>
     </section>
     <div class="track"><div id="progress"></div></div>
-    <div id="board" role="group" aria-label="Letter grid"></div>
+    <div class="board-wrap">
+      <div class="column-chevrons" aria-hidden="true"></div>
+      <div class="row-chevrons" aria-hidden="true"></div>
+      <div id="board" role="group" aria-label="Letter grid"></div>
+    </div>
     <div id="intro">
       <p>Use a full row or column anywhere in a word.<br>For example, <span id="example"></span>. You can’t use the same row or column on consecutive turns. Score as many words as you can in 60 seconds.</p>
       <button class="primary" id="start">Start round <span>→</span></button>
