@@ -507,8 +507,7 @@ h2,
 
 @media (max-width: 600px) {
   .game {
-    --frame: 4px;
-    width: min(480px, 100% - 8px);
+    width: min(480px, 100% - 16px);
   }
 }
 
@@ -516,7 +515,6 @@ h2,
   .game { padding-top: 6px; }
   .title { padding-block: 8px 4px; }
   .shop-panel { margin-top: 8px; }
-  .shop-heading { margin-bottom: 0; }
 }
 
 .bank {
