@@ -405,7 +405,7 @@ h2,
 }
 
 .instructions {
-  margin-bottom: 14px;
+  margin-top: 14px;
   padding: 12px 14px;
   border: 2px solid var(--line);
   border-radius: 9px;
@@ -489,7 +489,7 @@ h2,
   .instructions {
     padding: 8px 10px;
     font-size: 13px;
-    margin-bottom: 8px;
+    margin-top: 8px;
   }
 
   .display > div {

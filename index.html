@@ -5,18 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ROULETTER</title>
   <link rel="icon" type="image/svg+xml" href="assets/diamond.svg">
-  <link rel="stylesheet" href="mini-retro.css?v=3">
+  <link rel="stylesheet" href="mini-retro.css?v=4">
 </head>
 <body>
   <main class="game">
     <header class="title">
       <h1>ROU<span><span class="title-l">L</span>E<span class="title-tt">TT</span>ER</span></h1>
     </header>
-
-    <details class="instructions">
-      <summary>How to play</summary>
-      <p>Drag letters from the shop onto the board to make words across or down. Spin the wheel for new letters. A spin costs $3 and is free when the shop is empty. Stack matching letters for <span class="multiplier level-1">2x</span> or <span class="multiplier level-2">3x</span> points. The tiles change daily.</p>
-    </details>
 
     <div class="display" aria-live="polite">
       <div class="score">Score <span id="score-value">0</span></div>
@@ -38,6 +33,11 @@
         <button type="button" class="shop-button undo-button">Undo</button>
       </div>
     </section>
+
+    <details class="instructions">
+      <summary>How to play</summary>
+      <p>Drag letters from the shop onto the board to make words across or down. Spin the wheel for new letters. A spin costs $3 and is free when the shop is empty. Stack matching letters for <span class="multiplier level-1">2x</span> or <span class="multiplier level-2">3x</span> points. The tiles change daily.</p>
+    </details>
   </main>
 
   <dialog class="results" aria-labelledby="final-title">
