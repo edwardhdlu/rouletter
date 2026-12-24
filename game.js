@@ -306,7 +306,9 @@ function isValidGridTarget(e) {
 
 function drop(e) {
   if (bankBalance >= 1 && (isValidGridTarget(e) || isValidLevelUpTarget(e))) {
-    playAudio("drop");
+    const level = boardStateMultipliers[placed[1]][placed[2]];
+    const cue = level === 2 ? "triple" : level === 1 ? "double" : "drop";
+    playAudio(audioMapping[cue] ? cue : "drop");
     bankBalance -= 1;
     dragged.draggable = false;
     dragged.addEventListener("dragenter", dragEnter);
@@ -319,6 +321,11 @@ function drop(e) {
     const vScore = evaluateBoardInDirection(false);
     scoreValue = hScore + vScore;
     updateDisplays();
+
+    // A newly placed tile can extend a word without changing the word count.
+    if (audioMapping.word && level === 0 && dragged.classList.contains("part-of-word")) {
+      setTimeout(() => playAudio("word"), 100);
+    }
 
     setButtonValid("undo", true);
     closeShopIfBroke();
@@ -506,7 +513,7 @@ function initializeStaticHandlers() {
   setButtonValid("undo", false);
 
   const saveLink = document.querySelector(".save-link");
-  saveLink.addEventListener("click", saveLinkHandler);
+  saveLink?.addEventListener("click", saveLinkHandler);
 }
 
 initializeGrid();
