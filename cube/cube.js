@@ -82,7 +82,10 @@ function resetBoard() {
   letters = grid;
   random = new Math.seedrandom("cube:moves:" + day);
   const part = example.slice(0, 3).toUpperCase();
-  $("#example").innerHTML = `<b>${part}</b> → <b>${part}</b>${example.slice(3).toUpperCase()}`;
+  const exampleDisplay = $("#example");
+  if (exampleDisplay) {
+    exampleDisplay.innerHTML = `<b>${part}</b> → <b>${part}</b>${example.slice(3).toUpperCase()}`;
+  }
   draw();
 }
 

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Daily word game</title>
   <link rel="icon" type="image/svg+xml" href="cube/cube.svg">
-  <link rel="stylesheet" href="cube/cube.css?v=23">
+  <link rel="stylesheet" href="cube/cube.css?v=26">
   <script defer src="assets/seedrandom.min.js"></script>
   <script defer src="assets/enable-7.js"></script>
   <script defer src="cube/long-words.js"></script>
-  <script defer src="cube/cube.js?v=7"></script>
+  <script defer src="cube/cube.js?v=8"></script>
 </head>
 <body>
   <main>
@@ -28,7 +28,6 @@
       <div id="board" role="group" aria-label="Letter grid"></div>
     </div>
     <div id="intro">
-      <p>Use a full row or column anywhere in a word.<br>For example, <span id="example"></span>. You can’t use the same row or column on consecutive turns. Score as many words as you can in 60 seconds.</p>
       <button class="primary" id="start">Start round <span>→</span></button>
     </div>
     <form hidden>
@@ -48,11 +47,9 @@
     <ol id="history" aria-label="Scored words"></ol>
     <dialog aria-labelledby="rules">
       <h2 id="rules">How to play</h2>
-      <p>Type a word containing all three letters of a row from left to right, or a column from top to bottom. Keep them together and in order.</p>
-      <p>For <b>STA</b>, try <b>STA</b>R, CO<b>STA</b>L or PA<b>STA</b>. Press Enter or tap ↵ to submit.</p>
-      <p>Each distinct word scores one point. The matching line slides away and three new letters take its place.</p>
-      <p>You can’t reuse the same row or column on consecutive turns. It turns gray until you score on a different line. Crossing lines still count. If several lines match, the highlighted one counts.</p>
-      <p>You have 60 seconds. Everyone starts with the same grid each day. It resets at midnight UTC. The clock keeps running while you read the rules.</p>
+      <p>Enter a word containing all three letters of a row or column in order, such as <b>STA</b> in <b>START</b>.</p>
+      <p>Each unique word scores a point and replaces its matching line. You can’t use the same line twice in a row.</p>
+      <p>Find as many words as you can in 60 seconds. The board is shared daily and resets at midnight UTC.</p>
       <button class="primary" id="close">Got it</button>
     </dialog>
   </main>

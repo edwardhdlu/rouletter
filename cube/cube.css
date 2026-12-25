@@ -104,7 +104,7 @@ dialog::backdrop{background:#090816cf}
 .chevron-set.disabled{color:#9290a4}
 .chevron-set.disabled .chevron{opacity:.8}
 @media(prefers-reduced-motion:no-preference){
-  .chevron-set:not(.disabled) .chevron{animation:chevron-light 1.2s ease-in-out infinite}
+  .chevron-set:not(.disabled) .chevron{animation:chevron-light 1.6s ease-in-out infinite}
   .chevron-set .chevron:nth-child(2){animation-delay:.2s}
   .chevron-set .chevron:nth-child(3){animation-delay:.4s}
   @keyframes chevron-light{0%,100%{opacity:.25}35%,60%{opacity:1}}
@@ -115,8 +115,8 @@ dialog::backdrop{background:#090816cf}
   .playing .board-wrap{--board-width:min(76vw,34svh,max(110px,calc(var(--view-height,100dvh) - 200px)));margin:24px auto 18px}
 }
 @media(prefers-reduced-motion:no-preference){
-  .row-chevrons .chevron{animation:row-nudge 1.3s ease-in-out infinite alternate}
-  .column-chevrons .chevron{animation:column-nudge 1.3s ease-in-out infinite alternate}
+  .row-chevrons .chevron{animation:row-nudge 1.6s ease-in-out infinite alternate}
+  .column-chevrons .chevron{animation:column-nudge 1.6s ease-in-out infinite alternate}
   .row-chevrons .chevron:nth-child(2),.column-chevrons .chevron:nth-child(2){animation-delay:.22s}
   .row-chevrons .chevron:nth-child(3),.column-chevrons .chevron:nth-child(3){animation-delay:.44s}
   @keyframes row-nudge{from{transform:translateX(-2px)}to{transform:translateX(2px)}}
@@ -132,3 +132,6 @@ dialog::backdrop{background:#090816cf}
 .chevron-set.column .chevron{line-height:.58}
 .chevron-set.column .chevron{margin-block:-2px}
 .column-chevrons{transform:translateY(-6px)}
+@media(max-width:600px){
+  .playing #history{justify-content:center}
+}
